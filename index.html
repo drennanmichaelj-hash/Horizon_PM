@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizon PM | Professional Project Management & Scheduling</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Container -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span class="brand-text">Horizon PM</span>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button class="nav-item active" id="btn-tab-gantt" data-tab="tab-gantt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 6h10M7 11h14M7 16h6"/></svg>
+          <span>Gantt Chart</span>
+        </button>
+        <button class="nav-item" id="btn-tab-pdm" data-tab="tab-pdm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="8" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M6.5 10v4M17.5 10v4"/></svg>
+          <span>Network Diagram (PDM)</span>
+        </button>
+        <button class="nav-item" id="btn-tab-planner" data-tab="tab-planner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm14-4h-8m8 4h-8m8 4h-8"/></svg>
+          <span>Team Planner</span>
+        </button>
+        <button class="nav-item" id="btn-tab-kanban" data-tab="tab-kanban">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v9H3zm11 0h7v5h-7zm0 9h7v9h-7zM3 16h7v5H3z"/></svg>
+          <span>Agile Kanban</span>
+        </button>
+        <button class="nav-item" id="btn-tab-finance" data-tab="tab-finance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"/><path d="M12 8v8m-3-5h6"/></svg>
+          <span>Cost & Budgeting</span>
+        </button>
+        <button class="nav-item" id="btn-tab-custom" data-tab="tab-custom">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Custom Fields</span>
+        </button>
+        <button class="nav-item" id="btn-tab-dashboard" data-tab="tab-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83M22 12A10 10 0 0 0 12 2v10z"/></svg>
+          <span>Dashboards</span>
+        </button>
+        <button class="nav-item" id="btn-tab-integration" data-tab="tab-integration">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Integrations Hub</span>
+        </button>
+      </nav>
+
+    </aside>
+
+    <!-- Main Workspace Content -->
+    <main class="app-main">
+      
+      <!-- Top Action Header -->
+      <header class="app-header">
+        <div class="project-info-header">
+          <div class="project-title-wrapper">
+            <h1 id="project-title-text" contenteditable="true">Product Launch Roadmap</h1>
+            <span class="project-meta-badge" id="project-status-badge">In Progress</span>
+          </div>
+          <div class="project-stats-mini">
+            <div class="stat-mini-item">
+              <span class="stat-label">Progress</span>
+              <div class="progress-bar-container mini">
+                <div class="progress-bar-fill" id="project-progress-bar" style="width: 0%;"></div>
+              </div>
+              <span class="stat-val" id="project-progress-text">0%</span>
+            </div>
+            <div class="stat-mini-item">
+              <span class="stat-label">Budget</span>
+              <span class="stat-val font-semibold" id="project-budget-text">$0.00</span>
+            </div>
+            <div class="stat-mini-item">
+              <span class="stat-label">Actual Cost</span>
+              <span class="stat-val font-semibold" id="project-actual-cost-text">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-actions">
+          <button class="btn btn-secondary" id="btn-new-project" title="Start a fresh new project from scratch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            <span>New Project</span>
+          </button>
+          <select id="project-template-selector" class="select-field">
+            <option value="" disabled selected>Load Template...</option>
+            <option value="software">Software Release Template</option>
+            <option value="construction">Commercial Construction Template</option>
+            <option value="marketing">Marketing Campaign Template</option>
+          </select>
+          <button class="btn btn-secondary" id="btn-set-baseline" title="Take a permanent snapshot of current schedule and costs for comparison">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6v6l4 2"/></svg>
+            <span>Set Baseline</span>
+          </button>
+          <button class="btn btn-secondary" id="btn-export-json" title="Export project to JSON file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            <span>Export</span>
+          </button>
+          <button class="btn btn-secondary" id="btn-import-json-trigger" title="Import project from JSON file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Import</span>
+          </button>
+          <input type="file" id="import-json-file" style="display: none;" accept=".json">
+          <button class="btn btn-primary" id="btn-save-project">
+            <span>Save Plan</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sub-view Panels -->
+      <div class="view-panel-container">
+
+        <!-- 1. GANTT TAB -->
+        <section class="view-panel active" id="tab-gantt">
+          <div class="panel-toolbar">
+            <div class="toolbar-left">
+              <button class="btn btn-primary" id="btn-add-task-gantt">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Add Task</span>
+              </button>
+              <button class="btn btn-secondary" id="btn-manage-resources">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+                <span>Manage Resources</span>
+              </button>
+              <div class="critical-path-toggle-wrapper">
+                <label class="switch">
+                  <input type="checkbox" id="chk-critical-path">
+                  <span class="slider round"></span>
+                </label>
+                <span class="switch-label text-sm font-medium">Highlight Critical Path</span>
+              </div>
+              <div class="baseline-toggle-wrapper">
+                <label class="switch">
+                  <input type="checkbox" id="chk-show-baseline" checked>
+                  <span class="slider round"></span>
+                </label>
+                <span class="switch-label text-sm font-medium">Show Baseline Overlays</span>
+              </div>
+            </div>
+            
+            <div class="toolbar-right">
+              <div class="zoom-controls">
+                <span class="text-xs text-slate-500 font-medium">Timeline Zoom:</span>
+                <div class="btn-group">
+                  <button class="btn btn-secondary btn-sm" id="btn-zoom-days">Days</button>
+                  <button class="btn btn-secondary btn-sm active" id="btn-zoom-weeks">Weeks</button>
+                  <button class="btn btn-secondary btn-sm" id="btn-zoom-months">Months</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gantt Split Workspace -->
+          <div class="gantt-workspace">
+            <!-- Left Pane: Interactive spreadsheet/table -->
+            <div class="gantt-table-pane" id="gantt-table-pane">
+              <table class="gantt-table" id="gantt-table">
+                <thead>
+                  <tr>
+                    <th style="width: 40px;">WBS</th>
+                    <th style="width: 200px;">Task Name</th>
+                    <th style="width: 85px;">Start</th>
+                    <th style="width: 85px;">Finish</th>
+                    <th style="width: 60px;">Dur. (d)</th>
+                    <th style="width: 90px;">Predecessors</th>
+                    <th style="width: 100px;">Assignees</th>
+                    <th style="width: 60px;">% Comp</th>
+                    <!-- Dynamic custom columns will be appended here -->
+                    <th class="actions-col" style="width: 80px;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="gantt-table-body">
+                  <!-- Generated by JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Resizer divider -->
+            <div class="gantt-pane-divider" id="gantt-divider"></div>
+
+            <!-- Right Pane: Timeline SVG render -->
+            <div class="gantt-timeline-pane" id="gantt-timeline-pane">
+              <!-- Scrollable Gantt SVG and background grid -->
+              <div class="gantt-timeline-scroll-container" id="gantt-timeline-container">
+                <!-- SVG layer for connector lines, tasks bars, baseline indicators -->
+                <svg id="gantt-svg" width="2000" height="600" class="gantt-svg">
+                  <!-- Background grid drawn by JS -->
+                  <g id="gantt-grid-header"></g>
+                  <g id="gantt-grid-lines"></g>
+                  <!-- Baseline tracking representations -->
+                  <g id="gantt-baseline-bars"></g>
+                  <!-- Dependencies lines connectors -->
+                  <g id="gantt-dependency-lines"></g>
+                  <!-- Actual execution bars -->
+                  <g id="gantt-task-bars"></g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PDM NETWORK DIAGRAM TAB -->
+        <section class="view-panel" id="tab-pdm">
+          <div class="panel-toolbar">
+            <div>
+              <h2 class="panel-title">Precedence Diagram Method (PDM) Network</h2>
+              <p class="panel-subtitle">Visual logical flow of your project tasks (Network Diagram / PERT Chart). Nodes are color-coded (Red for Critical Path). Double-click a box to edit details.</p>
+            </div>
+          </div>
+          <div class="pdm-workspace card" style="flex-grow: 1; overflow: auto; background-color: #fafbfc; border: 1px solid var(--border-color); border-radius: 12px; min-height: 400px; padding: 0;">
+            <div style="position: relative; min-width: 100%; min-height: 100%;">
+              <svg id="pdm-svg" width="2000" height="800" style="display: block; user-select: none;">
+                <!-- SVG elements will be generated by JS -->
+                <g id="pdm-links"></g>
+                <g id="pdm-nodes"></g>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. TEAM PLANNER TAB -->
+        <section class="view-panel" id="tab-planner">
+          <div class="panel-toolbar">
+            <h2 class="panel-title">Resource Allocations & Workload Planner</h2>
+            <p class="panel-subtitle">Visual swimlane grid. Drag tasks between resource swimlanes to load-balance work. Orange highlights flag weekly allocations exceeding 40 hours.</p>
+          </div>
+          <div class="planner-swimlane-container" id="planner-swimlanes">
+            <!-- Swimlanes generated in JS -->
+          </div>
+        </section>
+
+        <!-- 3. AGILE KANBAN TAB -->
+        <section class="view-panel" id="tab-kanban">
+          <div class="panel-toolbar">
+            <div class="toolbar-left">
+              <h2 class="panel-title">Agile Scrum Framework Board</h2>
+              <div class="sprint-picker-wrapper">
+                <span class="text-sm font-semibold">Sprint:</span>
+                <select id="kanban-sprint-selector" class="select-field">
+                  <!-- Populated in JS -->
+                </select>
+                <button class="btn btn-secondary btn-sm" id="btn-create-sprint">+ New Sprint</button>
+              </div>
+            </div>
+            <div class="toolbar-right">
+              <div class="sprint-info-badge" id="sprint-dates-badge">No Active Sprint</div>
+            </div>
+          </div>
+
+          <!-- Kanban Board columns -->
+          <div class="kanban-board-grid">
+            <div class="kanban-column" id="kanban-col-backlog" data-status="backlog">
+              <div class="kanban-column-header">
+                <h3>Backlog</h3>
+                <span class="count-badge" id="kanban-count-backlog">0</span>
+              </div>
+              <div class="kanban-cards-container" id="kanban-container-backlog"></div>
+            </div>
+
+            <div class="kanban-column" id="kanban-col-todo" data-status="todo">
+              <div class="kanban-column-header">
+                <h3>To Do</h3>
+                <span class="count-badge" id="kanban-count-todo">0</span>
+              </div>
+              <div class="kanban-cards-container" id="kanban-container-todo"></div>
+            </div>
+
+            <div class="kanban-column" id="kanban-col-progress" data-status="progress">
+              <div class="kanban-column-header">
+                <h3>In Progress</h3>
+                <span class="count-badge" id="kanban-count-progress">0</span>
+              </div>
+              <div class="kanban-cards-container" id="kanban-container-progress"></div>
+            </div>
+
+            <div class="kanban-column" id="kanban-col-review" data-status="review">
+              <div class="kanban-column-header">
+                <h3>Review</h3>
+                <span class="count-badge" id="kanban-count-review">0</span>
+              </div>
+              <div class="kanban-cards-container" id="kanban-container-review"></div>
+            </div>
+
+            <div class="kanban-column" id="kanban-col-done" data-status="done">
+              <div class="kanban-column-header">
+                <h3>Done</h3>
+                <span class="count-badge" id="kanban-count-done">0</span>
+              </div>
+              <div class="kanban-cards-container" id="kanban-container-done"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. FINANCE TAB -->
+        <section class="view-panel" id="tab-finance">
+          <div class="panel-toolbar">
+            <div>
+              <h2 class="panel-title">Project Financial Budgeting</h2>
+              <p class="panel-subtitle font-normal text-slate-500">Track task fixed costs, hourly costs, overtime spend, baseline budget, actual spend, and variances.</p>
+            </div>
+          </div>
+
+          <div class="finance-grid">
+            <div class="finance-table-wrapper card">
+              <table class="finance-table" id="finance-table">
+                <thead>
+                  <tr>
+                    <th>WBS</th>
+                    <th>Task Name</th>
+                    <th>Fixed Cost</th>
+                    <th>Hours Allocated</th>
+                    <th>Resource Cost</th>
+                    <th>Baseline Budget</th>
+                    <th>Actual Cost</th>
+                    <th>Cost Variance</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="finance-table-body">
+                  <!-- Populated in JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="finance-summary-panel card">
+              <h3>Budget Allocation Health</h3>
+              <div class="finance-summary-metric">
+                <span class="metric-label">Total Baseline Budget</span>
+                <span class="metric-val" id="fin-total-baseline">$0.00</span>
+              </div>
+              <div class="finance-summary-metric">
+                <span class="metric-label">Total Actual Costs</span>
+                <span class="metric-val" id="fin-total-actual">$0.00</span>
+              </div>
+              <div class="finance-summary-metric">
+                <span class="metric-label">Project Net Variance</span>
+                <span class="metric-val" id="fin-total-variance">$0.00</span>
+              </div>
+              <div class="progress-bar-container large">
+                <div class="progress-bar-fill" id="fin-budget-progress-bar" style="width: 0%;"></div>
+              </div>
+              <div class="finance-burn-warning" id="fin-burn-alert" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4m0 4h.01"/></svg>
+                <span>Warning: Actual costs exceed baseline budget!</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. CUSTOM FIELDS TAB -->
+        <section class="view-panel" id="tab-custom">
+          <div class="panel-toolbar">
+            <div>
+              <h2 class="panel-title">Custom Fields, Formulas & Indicators</h2>
+              <p class="panel-subtitle">Create tailored project columns. Define mathematical equations and trigger status alert indicators (red, yellow, green) based on threshold logic.</p>
+            </div>
+            <button class="btn btn-primary" id="btn-add-custom-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Create Custom Field</span>
+            </button>
+          </div>
+
+          <div class="custom-fields-layout">
+            <div class="custom-fields-list-card card">
+              <h3>Active Custom Columns</h3>
+              <div class="custom-fields-table-wrapper">
+                <table class="custom-fields-table">
+                  <thead>
+                    <tr>
+                      <th>Column Title</th>
+                      <th>Data Type</th>
+                      <th>Formula Mode</th>
+                      <th>Equation</th>
+                      <th>Indicator Rules</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="custom-fields-list-body">
+                    <!-- Populated in JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Formula Helper Card -->
+            <div class="formula-helper-card card">
+              <h3>Formula Syntax Reference</h3>
+              <p class="text-sm">You can build mathematical equations referencing other fields using brackets `[FieldName]`. Supported parameters:</p>
+              <ul class="formula-vars-list text-sm">
+                <li><code>[Duration]</code> - Task duration in days</li>
+                <li><code>[Progress]</code> - Completion value (0 to 100)</li>
+                <li><code>[FixedCost]</code> - Flat task cost in dollars</li>
+                <li><code>[ResourceCost]</code> - Computed cost of assigned resources</li>
+                <li><code>[ActualCost]</code> - Combined actual task expenses</li>
+                <li><code>[BaselineCost]</code> - Initial snapshot cost budget</li>
+              </ul>
+              <p class="text-sm mt-3 font-semibold">Examples:</p>
+              <ul class="formula-examples text-sm">
+                <li>Cost Variance: <code>[ActualCost] - [BaselineCost]</code></li>
+                <li>Delay Risk Score: <code>[Duration] * (100 - [Progress])</code></li>
+                <li>Work estimate: <code>[Duration] * 8</code></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. DASHBOARDS TAB -->
+        <section class="view-panel" id="tab-dashboard">
+          <div class="panel-toolbar">
+            <h2 class="panel-title">Project Performance Dashboard</h2>
+            <p class="panel-subtitle">Visual summaries of schedule variance, burndown metrics, cost control, and resource utilization.</p>
+          </div>
+
+          <!-- KPI Cards Grid -->
+          <div class="dashboard-kpis-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Tasks Count</span>
+              <span class="kpi-val" id="dash-kpi-tasks-count">0</span>
+              <span class="kpi-sub" id="dash-kpi-milestones-count">0 Milestones</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Schedule Slippage</span>
+              <span class="kpi-val" id="dash-kpi-slippage">0 days</span>
+              <span class="kpi-sub">Compared to Baseline</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Budget Variance</span>
+              <span class="kpi-val" id="dash-kpi-cost-variance">$0.00</span>
+              <span class="kpi-sub" id="dash-kpi-variance-perc">0% overrun</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Critical Path Tasks</span>
+              <span class="kpi-val text-red" id="dash-kpi-critical-path">0</span>
+              <span class="kpi-sub">Tasks with 0 Float</span>
+            </div>
+          </div>
+
+          <!-- Charts Grid -->
+          <div class="dashboard-charts-grid">
+            <!-- Burndown Chart -->
+            <div class="chart-card card">
+              <div class="chart-card-header">
+                <h3>Agile Sprint Burndown</h3>
+                <span class="text-xs text-slate-500 font-medium">Work remaining (d) vs Sprints</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="canvas-burndown" width="400" height="220"></canvas>
+              </div>
+            </div>
+
+            <!-- Resource Workload -->
+            <div class="chart-card card">
+              <div class="chart-card-header">
+                <h3>Resource Workload Overview</h3>
+                <span class="text-xs text-slate-500 font-medium">Total allocated hours per resource</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="canvas-workload" width="400" height="220"></canvas>
+              </div>
+            </div>
+
+            <!-- Cost Chart -->
+            <div class="chart-card card">
+              <div class="chart-card-header">
+                <h3>Cost Analysis Summary</h3>
+                <span class="text-xs text-slate-500 font-medium">Baseline Budget vs Actual Costs</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="canvas-costs" width="400" height="220"></canvas>
+              </div>
+            </div>
+
+            <!-- Tasks Slippage List -->
+            <div class="chart-card card">
+              <div class="chart-card-header">
+                <h3>Task Slippage & Schedule Health</h3>
+                <span class="text-xs text-slate-500 font-medium">Delay relative to baseline</span>
+              </div>
+              <div class="slippage-list-wrapper">
+                <ul class="slippage-list" id="dashboard-slippage-list">
+                  <!-- Generated by JS -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. INTEGRATIONS TAB -->
+        <section class="view-panel" id="tab-integration">
+          <div class="panel-toolbar">
+            <h2 class="panel-title">Ecosystem Integration & Co-authoring Hub</h2>
+            <p class="panel-subtitle">Configure real-time hooks, calendars, and communications. View real-time user updates simulator below.</p>
+          </div>
+
+          <div class="integrations-grid">
+            <!-- Simulated settings -->
+            <div class="integrations-settings card">
+              <h3>Enterprise Connectors</h3>
+              
+              <div class="integration-item">
+                <div class="integration-logo email-logo">@</div>
+                <div class="integration-details">
+                  <h4>Email Notifications</h4>
+                  <p class="text-sm text-slate-500">Send daily summaries and urgent delay alerts</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="chk-integ-email" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+
+              <div class="integration-item">
+                <div class="integration-logo slack-logo">#</div>
+                <div class="integration-details">
+                  <h4>Slack Integration</h4>
+                  <p class="text-sm text-slate-500">Post project updates to Slack channel #project-feed</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="chk-integ-slack" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+
+              <div class="integration-item">
+                <div class="integration-logo calendar-logo">📅</div>
+                <div class="integration-details">
+                  <h4>Calendar Synchronization</h4>
+                  <p class="text-sm text-slate-500">Sync milestones and schedules with Outlook / Google Calendar</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="btn-export-ics">Export .ics file</button>
+              </div>
+            </div>
+
+            <!-- Co-authoring live logs feed -->
+            <div class="coauthoring-log-panel card">
+              <div class="coauthoring-log-header">
+                <h3>Simulated Co-authoring Sync Log</h3>
+                <span class="pulse-indicator-badge">
+                  <span class="pulse-dot"></span>
+                  Live Syncing
+                </span>
+              </div>
+              <div class="coauthoring-feed" id="coauthoring-feed-container">
+                <div class="feed-entry system-entry">
+                  <span class="feed-time">19:59:21</span>
+                  <span class="feed-text">Collaborative workspace initialized. You are online.</span>
+                </div>
+                <!-- Appended dynamically by integration simulator -->
+              </div>
+              <div class="feed-simulate-control">
+                <button class="btn btn-secondary btn-sm" id="btn-trigger-collaborator-change">Simulate Remote Edit</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- MODALS -->
+  
+  <!-- 1. Task Modal (Add/Edit) -->
+  <div class="modal-overlay" id="modal-task">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="task-modal-title">Create New Task</h3>
+        <button class="btn-close-modal" id="btn-close-task-modal">&times;</button>
+      </div>
+      <form id="form-task">
+        <input type="hidden" id="task-id">
+        <div class="form-group">
+          <label for="task-name" class="form-label">Task Name</label>
+          <input type="text" id="task-name" class="input-field" required placeholder="e.g. Design Database Schema">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-start-date" class="form-label">Start Date</label>
+            <input type="date" id="task-start-date" class="input-field" required>
+          </div>
+          <div class="form-group">
+            <label for="task-duration" class="form-label">Duration (Days)</label>
+            <input type="number" id="task-duration" class="input-field" min="0" required value="5">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-predecessors" class="form-label">Predecessors</label>
+            <input type="text" id="task-predecessors" class="input-field" placeholder="e.g. 1FS, 2SS (ID + Type FS/SS/FF/SF)">
+          </div>
+          <div class="form-group">
+            <label for="task-progress" class="form-label">Progress (% Complete)</label>
+            <input type="number" id="task-progress" class="input-field" min="0" max="100" value="0">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-sprint" class="form-label">Sprint Assignment</label>
+            <select id="task-sprint" class="select-field">
+              <option value="none">None (Waterfall)</option>
+              <!-- Populated in JS -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="task-kanban-status" class="form-label">Kanban Status</label>
+            <select id="task-kanban-status" class="select-field">
+              <option value="backlog">Backlog</option>
+              <option value="todo">To Do</option>
+              <option value="progress">In Progress</option>
+              <option value="review">Review</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-fixed-cost" class="form-label">Fixed Cost ($)</label>
+            <input type="number" id="task-fixed-cost" class="input-field" min="0" step="any" value="0">
+          </div>
+          <div class="form-group">
+            <label for="task-assignees" class="form-label">Resource Assignees</label>
+            <div class="resource-checkboxes" id="task-resource-checkboxes">
+              <!-- Dynamically populated resource checkboxes -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Fields entries will be appended here in form-task if configured -->
+        <div id="modal-task-custom-fields-container"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-task-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-task-form">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Manage Resources Modal -->
+  <div class="modal-overlay" id="modal-resources">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3>Manage Team Resources</h3>
+        <button class="btn-close-modal" id="btn-close-resources-modal">&times;</button>
+      </div>
+      <div class="resources-modal-body">
+        
+        <div class="resource-add-pane">
+          <h4>Add New Resource</h4>
+          <form id="form-resource">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="res-name" class="form-label">Resource Name</label>
+                <input type="text" id="res-name" class="input-field" required placeholder="e.g. John Doe">
+              </div>
+              <div class="form-group">
+                <label for="res-type" class="form-label">Type</label>
+                <select id="res-type" class="select-field">
+                  <option value="work">Work (Hourly rate)</option>
+                  <option value="material">Material (Per unit)</option>
+                  <option value="cost">Cost (Flat cost)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="res-rate" class="form-label">Std Rate ($/hr or unit)</label>
+                <input type="number" id="res-rate" class="input-field" min="0" step="any" value="50">
+              </div>
+              <div class="form-group">
+                <label for="res-overtime-rate" class="form-label">Overtime Rate ($/hr)</label>
+                <input type="number" id="res-overtime-rate" class="input-field" min="0" step="any" value="75">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Add Resource</button>
+          </form>
+        </div>
+
+        <div class="resource-list-pane">
+          <h4>Active Resources</h4>
+          <div class="resource-table-scroll">
+            <table class="resources-table">
+              <thead>
+                <tr>
+                  <th>Resource</th>
+                  <th>Type</th>
+                  <th>Std. Rate</th>
+                  <th>Ovt. Rate</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="resources-list-body">
+                <!-- Populated in JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Custom Field Modal -->
+  <div class="modal-overlay" id="modal-custom-field">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Create Custom Column</h3>
+        <button class="btn-close-modal" id="btn-close-custom-modal">&times;</button>
+      </div>
+      <form id="form-custom-field">
+        <div class="form-group">
+          <label for="field-title" class="form-label">Column Title</label>
+          <input type="text" id="field-title" class="input-field" required placeholder="e.g. Risk Score">
+        </div>
+        
+        <div class="form-group">
+          <label for="field-type" class="form-label">Data Type</label>
+          <select id="field-type" class="select-field">
+            <option value="number">Number</option>
+            <option value="text">Text</option>
+            <option value="formula">Formula (Calculated)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="field-formula-wrapper" style="display: none;">
+          <label for="field-formula" class="form-label">Formula Equation</label>
+          <input type="text" id="field-formula" class="input-field" placeholder="e.g. [Duration] * (100 - [Progress])">
+          <span class="text-xs text-slate-400">Use brackets around column names. See custom tab for variables list.</span>
+        </div>
+
+        <div class="form-group">
+          <div class="checkbox-wrapper">
+            <label>
+              <input type="checkbox" id="chk-use-indicators">
+              <span>Enable Traffic Light Graphical Indicators</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="indicators-settings-panel" style="display: none;" class="card">
+          <h4>Threshold Threshold Indicator Rules</h4>
+          <p class="text-xs text-slate-400 mb-2">Specify values for each indicator color. Assumes number outputs.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="indicator-red" class="form-label">Red Light if value &gt;=</label>
+              <input type="number" id="indicator-red" class="input-field" value="80">
+            </div>
+            <div class="form-group">
+              <label for="indicator-yellow" class="form-label">Yellow Light if value &gt;=</label>
+              <input type="number" id="indicator-yellow" class="input-field" value="40">
+            </div>
+          </div>
+          <p class="text-xs text-slate-400">Values below Yellow will be Green.</p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-custom-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Field</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules (Loaded sequentially for direct browser double-click compatibility) -->
+  <script src="js/engine.js"></script>
+  <script src="js/formulas.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui-gantt.js"></script>
+  <script src="js/ui-pdm.js"></script>
+  <script src="js/ui-planner.js"></script>
+  <script src="js/ui-kanban.js"></script>
+  <script src="js/ui-finance.js"></script>
+  <script src="js/ui-custom.js"></script>
+  <script src="js/ui-dashboard.js"></script>
+  <script src="js/ui-integration.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

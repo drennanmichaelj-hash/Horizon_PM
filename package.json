@@ -1,0 +1,11 @@
+{
+  "name": "project-management-app",
+  "version": "1.0.0",
+  "description": "Interactive Project Management Application with Gantt charts, swimlanes, critical path analysis, and cost control.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
